@@ -280,7 +280,7 @@ export function AutoComplete({
   }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (disabled) {
+    if (disabled || event.nativeEvent.isComposing || event.keyCode === 229) {
       return
     }
 
