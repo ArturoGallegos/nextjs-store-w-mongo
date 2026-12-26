@@ -47,7 +47,6 @@
 .optionDisabled {
   cursor: default;
   opacity: 0.38;
-  pointer-events: none;
 }
 
 .noOptions {
