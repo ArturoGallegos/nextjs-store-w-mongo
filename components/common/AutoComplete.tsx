@@ -380,9 +380,6 @@ export function AutoComplete({
           fullWidth={fullWidth}
           size={size}
           autoComplete="off"
-          onFocus={openDropdown}
-          onClick={openDropdown}
-          onKeyDown={handleKeyDown}
           onChange={handleInputChange}
           inputProps={{
             role: 'combobox',
@@ -391,6 +388,9 @@ export function AutoComplete({
             'aria-controls': open ? listboxId : undefined,
             'aria-activedescendant':
               open && highlightedIndex >= 0 ? getOptionId(highlightedIndex) : undefined,
+            onFocus: openDropdown,
+            onClick: openDropdown,
+            onKeyDown: handleKeyDown,
           }}
           InputProps={{
             endAdornment: (
