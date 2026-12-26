@@ -410,7 +410,14 @@ export function AutoComplete({
                   size="small"
                   disabled={disabled}
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => (open ? closeDropdown() : openDropdown())}
+                  onClick={() => {
+                    if (open) {
+                      closeDropdown()
+                    } else {
+                      openDropdown()
+                    }
+                    inputRef.current?.focus()
+                  }}
                 >
                   <KeyboardArrowDownIcon fontSize="small" />
                 </IconButton>
